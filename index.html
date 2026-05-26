@@ -1,0 +1,348 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Gunaone - Menu Digital Nusantara</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        minang: '#8B0000', // Deep Maroon
+                        jawa: '#704214',   // Batik Brown
+                        bali: '#D4AF37',   // Saffron/Gold
+                        papua: '#1E4D2B',  // Forest Green
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts untuk Tipografi Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar untuk kenyamanan visual */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col antialiased">
+
+    <!-- ================= 1. HALAMAN DEPAN (COVER PAGE) ================= -->
+    <div id="cover-screen" class="relative flex-1 flex flex-col justify-center items-center px-4 overflow-hidden min-h-screen">
+        <!-- Background Image dengan Multiple Food Grid yang Di-blur & Gelap -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105" 
+             style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1200'); filter: blur(6px) brightness(35%);">
+        </div>
+
+        <!-- Ornamen Warna Nusantara di Atas Cover -->
+        <div class="absolute top-0 left-0 right-0 h-2 flex z-10">
+            <div class="flex-1 bg-minang" title="Merah Minang"></div>
+            <div class="flex-1 bg-jawa" title="Cokelat Jawa"></div>
+            <div class="flex-1 bg-bali" title="Kuning Bali"></div>
+            <div class="flex-1 bg-papua" title="Hijau Papua"></div>
+        </div>
+
+        <!-- Card Cover Tengah -->
+        <div class="relative z-10 max-w-lg w-full text-center bg-white/10 p-8 md:p-12 rounded-3xl border border-white/20 backdrop-blur-md shadow-2xl mx-auto">
+            <div class="inline-flex items-center justify-center space-x-2 mb-4">
+                <span class="w-3 h-3 rounded-full bg-bali animate-ping"></span>
+                <span class="text-xs tracking-[0.25em] text-amber-300 font-bold uppercase">Warisan Kuliner Indonesia</span>
+            </div>
+            
+            <h1 class="serif-title text-4xl md:text-5xl font-bold text-white tracking-wide mb-3">
+                Restoran <span class="text-amber-400">Gunaone</span>
+            </h1>
+            
+            <p class="text-stone-200 text-sm md:text-base leading-relaxed mb-8 max-w-sm mx-auto">
+                Menyajikan cita rasa otentik dari ujung barat Sumatra hingga keindahan timur Papua dengan kemudahan teknologi masa kini.
+            </p>
+
+            <!-- Dekorasi Warna Daerah yang Halus -->
+            <div class="flex justify-center items-center space-x-4 mb-8">
+                <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-minang shadow-inner border border-white/20"></span>
+                    <span class="text-[10px] text-stone-300 mt-1 font-medium">Minang</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-jawa shadow-inner border border-white/20"></span>
+                    <span class="text-[10px] text-stone-300 mt-1 font-medium">Jawa</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-bali shadow-inner border border-white/20"></span>
+                    <span class="text-[10px] text-stone-300 mt-1 font-medium">Bali</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="w-8 h-8 rounded-full bg-papua shadow-inner border border-white/20"></span>
+                    <span class="text-[10px] text-stone-300 mt-1 font-medium">Papua</span>
+                </div>
+            </div>
+
+            <button onclick="bukaMenu()" class="w-full py-4 px-8 bg-amber-500 hover:bg-amber-400 text-stone-900 font-bold text-base rounded-2xl shadow-lg shadow-amber-500/20 transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center space-x-2">
+                <span>Mulai Memesan Menu</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Footer Cover -->
+        <div class="absolute bottom-6 z-10 text-stone-400 text-xs">
+            © 2026 Restoran Gunaone. Hak Cipta Dilindungi.
+        </div>
+    </div>
+
+    <!-- ================= 2. HALAMAN UTAMA (MAIN APP AREA) ================= -->
+    <div id="main-screen" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen">
+        
+        <!-- BAGIAN KIRI: DAFTAR MENU -->
+        <main class="flex-1 p-4 md:p-8 overflow-y-auto lg:max-h-screen">
+            <!-- Header Atas Aplikasi -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 pb-4 border-b border-stone-200">
+                <div class="mb-4 sm:mb-0">
+                    <h2 class="serif-title text-3xl font-extrabold text-stone-900">Restoran Gunaone</h2>
+                    <p class="text-stone-500 text-sm mt-1">Rasakan petualangan kuliner khas berbagai provinsi Indonesia</p>
+                </div>
+                <button onclick="keluarKeCover()" class="self-start sm:self-auto flex items-center space-x-2 text-xs font-semibold px-4 py-2 text-stone-600 bg-stone-200/80 hover:bg-stone-200 hover:text-stone-800 rounded-xl transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Kembali ke Awal</span>
+                </button>
+            </div>
+
+            <!-- Filter Kategori Visual (Ornamen Daerah) -->
+            <div class="mb-6 flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-800 border border-red-200">
+                    <span class="w-2 h-2 rounded-full bg-minang mr-1.5"></span>Sumatra
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-jawa mr-1.5"></span>Jawa
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-850 border border-yellow-200">
+                    <span class="w-2 h-2 rounded-full bg-bali mr-1.5"></span>Bali
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-papua mr-1.5"></span>Indonesia Timur
+                </span>
+            </div>
+
+            <!-- Grid Menu Utama -->
+            <div id="grid-menu" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Menu di-render via JavaScript secara dinamis -->
+            </div>
+        </main>
+
+        <!-- BAGIAN KANAN: KERANJANG DAN PEMBAYARAN (STICKY SIDEBAR) -->
+        <aside class="w-full lg:w-[420px] bg-white border-t lg:border-t-0 lg:border-l border-stone-200 flex flex-col lg:h-screen lg:sticky lg:top-0 shadow-2xl">
+            <!-- Header Keranjang -->
+            <div class="p-6 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-amber-100 text-amber-800 p-2.5 rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-lg">Keranjang Belanja</h3>
+                        <p class="text-xs text-stone-500">Periksa kembali pesanan Anda</p>
+                    </div>
+                </div>
+                <span id="badge-total-items" class="bg-amber-500 text-stone-900 font-bold px-3 py-1 rounded-full text-xs">
+                    0 Item
+                </span>
+            </div>
+
+            <!-- Daftar Item Terpilih -->
+            <div id="cart-item-list" class="flex-1 overflow-y-auto p-6 space-y-4 max-h-[350px] lg:max-h-none">
+                <!-- Placeholder Keranjang Kosong -->
+                <div id="cart-empty-state" class="flex flex-col items-center justify-center h-full py-8 text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-stone-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <p class="text-stone-500 font-medium text-sm">Belum ada menu yang dipilih</p>
+                    <p class="text-stone-400 text-xs mt-1">Silakan pilih dari menu di sebelah kiri</p>
+                </div>
+            </div>
+
+            <!-- Panel Rincian Pembayaran (Menempel di Bawah) -->
+            <div class="p-6 border-t border-stone-100 bg-stone-50">
+                <!-- Rincian Biaya -->
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Subtotal Makanan</span>
+                        <span id="text-subtotal">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Pajak Restoran (10%)</span>
+                        <span id="text-pajak">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200/60">
+                        <span>Total Biaya</span>
+                        <span id="text-total" class="text-amber-700 text-lg">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Opsi Cara Pembayaran -->
+                <div class="mb-5">
+                    <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Metode Pembayaran</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Opsi Cash -->
+                        <label class="relative flex items-center justify-between p-3.5 border-2 rounded-2xl cursor-pointer hover:bg-white transition-all duration-200 border-stone-200 has-[:checked]:border-amber-500 has-[:checked]:bg-white has-[:checked]:shadow-sm">
+                            <input type="radio" name="payment-method" value="Cash" checked class="sr-only">
+                            <div class="flex items-center space-x-2.5">
+                                <span class="text-xl">💵</span>
+                                <span class="text-sm font-semibold text-stone-800">Cash / Tunai</span>
+                            </div>
+                            <div class="w-4 h-4 rounded-full border border-stone-300 flex items-center justify-center checked-indicator">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 hidden"></span>
+                            </div>
+                        </label>
+                        <!-- Opsi QRIS -->
+                        <label class="relative flex items-center justify-between p-3.5 border-2 rounded-2xl cursor-pointer hover:bg-white transition-all duration-200 border-stone-200 has-[:checked]:border-amber-500 has-[:checked]:bg-white has-[:checked]:shadow-sm">
+                            <input type="radio" name="payment-method" value="QRIS" class="sr-only">
+                            <div class="flex items-center space-x-2.5">
+                                <span class="text-xl">📱</span>
+                                <span class="text-sm font-semibold text-stone-800">QRIS</span>
+                            </div>
+                            <div class="w-4 h-4 rounded-full border border-stone-300 flex items-center justify-center checked-indicator">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 hidden"></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tombol Buat Pesanan -->
+                <button onclick="prosesPembayaran()" class="w-full py-4 bg-stone-900 hover:bg-stone-800 active:scale-98 text-amber-400 font-bold text-sm rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-lg shadow-stone-900/10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Selesaikan & Bayar</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ================= 3. MODAL DIALOG KUSTOM (MENGGANTIKAN ALERT) ================= -->
+    <div id="modal-container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <!-- Kotak Dialog Modal -->
+        <div id="modal-box" class="bg-white max-w-md w-full rounded-3xl overflow-hidden shadow-2xl transform transition-all duration-300 scale-95 opacity-0">
+            <!-- Tempat Suntikan Konten Modal -->
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- MASTER DATA MENU RESTORAN GUNAONE ---
+        const menuDatabase = [
+            {
+                id: 'rendang',
+                nama: 'Rendang Sapi',
+                harga: 48000,
+                asal: 'Minangkabau (Sumatra)',
+                warnaDaerah: 'minang',
+                deskripsi: 'Daging sapi yang dimasak perlahan dalam santan dan rempah khas Minang selama berjam-jam.',
+                spicyOption: true,
+                gambar: 'https://images.unsplash.com/photo-1626804475315-77637895066c?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'nasgor',
+                nama: 'Nasi Goreng Gunaone',
+                harga: 28000,
+                asal: 'Nasional (Jawa)',
+                warnaDaerah: 'jawa',
+                deskripsi: 'Nasi goreng harum kaya bumbu disajikan dengan telur mata sapi, acar segar, dan kerupuk udang.',
+                spicyOption: true,
+                gambar: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'soto',
+                nama: 'Soto Kudus',
+                harga: 32000,
+                asal: 'Kudus (Jawa)',
+                warnaDaerah: 'jawa',
+                deskripsi: 'Soto ayam berkuah bening kekuningan aromatik, disajikan dengan suwiran ayam, tauge, dan seledri.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1626202378250-f8488e3f91f2?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'rawon',
+                nama: 'Rawon Daging Sapi',
+                harga: 45000,
+                asal: 'Jawa Timur',
+                warnaDaerah: 'jawa',
+                deskripsi: 'Sup daging sapi hitam khas yang menggunakan bumbu kluwek asli, disajikan dengan tauge pendek.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'sopdaging',
+                nama: 'Sop Daging Sapi',
+                harga: 46000,
+                asal: 'Betawi (Jawa)',
+                warnaDaerah: 'jawa',
+                deskripsi: 'Sop kuah kaldu sapi bening dengan potongan daging empuk, wortel, kentang segar, dan taburan daun bawang.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'sate',
+                nama: 'Sate Ayam Madura',
+                harga: 35000,
+                asal: 'Madura (Jawa)',
+                warnaDaerah: 'jawa',
+                deskripsi: 'Sate daging dada ayam empuk yang dipanggang arang, disiram bumbu kacang gurih dan kecap manis.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'babiguling',
+                nama: 'Babi Guling Gunaone',
+                harga: 65000,
+                asal: 'Bali',
+                warnaDaerah: 'bali',
+                deskripsi: 'Kuliner khas Bali berupa babi muda panggang rempah basa gede, menghasilkan kulit renyah dan daging juicy.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'papeda',
+                nama: 'Papeda Sagu',
+                harga: 25000,
+                asal: 'Papua',
+                warnaDaerah: 'papua',
+                deskripsi: 'Bubur sagu khas Indonesia Timur yang kenyal dan berserat, disajikan hangat sebagai karbohidrat alami.',
+                spicyOption: false,
+                gambar: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 'ikankuning',
+                nama: 'Ikan Kuah Kuning',
+                harga: 48000,
+                asal: 'Maluku & Papua',
+                warnaDaerah: 'papua',
+                deskripsi: 'Sup ikan segar dalam kuah kuning kunyit aromatik yang kaya akan daun kemangi dan perasan jeruk nipis.',
+                sp
